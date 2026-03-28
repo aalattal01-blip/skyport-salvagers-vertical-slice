@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Skyport Salvagers — Vertical Slice</title>
+  <meta
+    name="description"
+    content="Mobile-first browser vertical slice for Skyport Salvagers: storm harvesting, automation ladders, weather-driven output, and prestige progression."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-chrome">
+    <div class="sky-glow sky-glow-a"></div>
+    <div class="sky-glow sky-glow-b"></div>
+    <div class="noise"></div>
+
+    <main class="phone-frame" aria-label="Skyport Salvagers game interface">
+      <header class="status-bar panel panel-soft">
+        <div>
+          <p class="eyebrow">Vertical Slice • Browser Build</p>
+          <h1>Skyport Salvagers</h1>
+          <p class="body-copy">Scavenge storm charge by hand, scale into an airborne industry, surf the weather, then reboot the season for permanent guild influence.</p>
+        </div>
+        <div class="status-actions">
+          <button id="saveBtn" class="icon-button ghost" type="button" aria-label="Save game">⤴</button>
+          <button id="resetBtn" class="icon-button danger" type="button" aria-label="Hard reset">⟲</button>
+        </div>
+      </header>
+
+      <section class="resource-ribbon panel" aria-label="Primary resources">
+        <article class="resource-chip resource-chip-primary">
+          <span class="resource-label">Storm Charge</span>
+          <strong id="chargeDisplay">0</strong>
+          <span id="cpsDisplay" class="resource-meta">0/sec • Dock output stable</span>
+        </article>
+        <article class="resource-chip">
+          <span class="resource-label">Scrap</span>
+          <strong id="scrapDisplay">0</strong>
+          <span class="resource-meta">Hardware stock</span>
+        </article>
+        <article class="resource-chip resource-chip-accent">
+          <span class="resource-label">Guild Influence</span>
+          <strong id="prestigeDisplay">0</strong>
+          <span id="influenceBonusDisplay" class="resource-meta">+0% permanent boost</span>
+        </article>
+      </section>
+
+      <section class="hero-stack">
+        <article class="dock-stage panel panel-hero" aria-label="Dock overview and manual salvage zone">
+          <div class="dock-topline">
+            <div>
+              <p class="eyebrow">Home • Dock Control</p>
+              <h2>Storm Harvest Array</h2>
+            </div>
+            <div class="weather-pill" id="weatherDisplay">Clear Drift</div>
+          </div>
+
+          <div class="scene-card">
+            <div class="scene-backdrop">
+              <div class="parallax cloud-layer cloud-a"></div>
+              <div class="parallax cloud-layer cloud-b"></div>
+              <div class="skyline"></div>
+              <div class="lightning-column"></div>
+              <div class="salvage-ship">
+                <span class="ship-core"></span>
+                <span class="ship-wing"></span>
+                <span class="ship-tail"></span>
+              </div>
+              <div class="cargo-cable"></div>
+              <div class="dock-lights"></div>
+            </div>
+
+            <div class="scene-overlay">
+              <div class="metric-card focus-card">
+                <span class="metric-kicker">Manual yield</span>
+                <strong id="manualYieldDisplay">+1 charge / click</strong>
+                <span id="comboDisplay" class="metric-sub">Calm skies • no combo</span>
+              </div>
+              <div class="metric-grid">
+                <div class="metric-card">
+                  <span class="metric-kicker">Weather efficiency</span>
+                  <strong id="multiplierDisplay">x1.00</strong>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-kicker">Next reboot</span>
+                  <strong id="nextPrestigeDisplay">0 influence</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-zone panel panel-inner">
+            <div>
+              <p class="eyebrow">Active play</p>
+              <h3>Strip charge from the storm wall</h3>
+              <p class="body-copy">This hit target is intentionally big, centered, and one-thumb friendly.</p>
+            </div>
+            <button id="salvageBtn" class="salvage-button" type="button">
+              <span class="salvage-button-core">Run Manual Salvage</span>
+              <span class="salvage-button-sub">Tap into the static bloom</span>
+            </button>
+          </div>
+        </article>
+
+        <section class="priority-strip panel panel-soft" aria-label="Priority status and claimables">
+          <div class="priority-copy">
+            <p class="eyebrow">Priority protocol</p>
+            <h3>What matters right now</h3>
+            <p>The vertical slice needs to keep the next best action obvious without feeling bossy.</p>
+          </div>
+          <div class="priority-actions">
+            <button class="pill-button" type="button">Collect idle earnings</button>
+            <button class="pill-button ghost" type="button">Launch next run</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="dashboard-grid" aria-label="Main dashboard sections">
+        <article class="panel card-section">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Onboarding</p>
+              <h2>First-session callouts</h2>
+            </div>
+            <span class="tag success">FTUE</span>
+          </div>
+          <div id="onboardingList" class="info-grid"></div>
+        </article>
+
+        <article class="panel card-section">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Milestones</p>
+              <h2>Vertical-slice proof points</h2>
+            </div>
+            <span class="tag warning">Targets</span>
+          </div>
+          <ul id="milestoneList" class="bullet-list"></ul>
+        </article>
+      </section>
+
+      <section class="shop-sections">
+        <article class="panel shop-panel">
+          <div class="section-head sticky-head">
+            <div>
+              <p class="eyebrow">Operations</p>
+              <h2>Upgrade rail</h2>
+            </div>
+            <p class="section-copy">Readable cost deltas, premium card hierarchy, and strong affordance states.</p>
+          </div>
+          <div id="upgradeList" class="card-list" aria-live="polite"></div>
+        </article>
+
+        <article class="panel shop-panel">
+          <div class="section-head sticky-head">
+            <div>
+              <p class="eyebrow">Fleet</p>
+              <h2>Automation ladder</h2>
+            </div>
+            <p class="section-copy">Charge Kites to Lightning Spires, each with more presence and more implied industrial scale.</p>
+          </div>
+          <div id="generatorList" class="card-list" aria-live="polite"></div>
+        </article>
+      </section>
+
+      <section class="footer-stack">
+        <article class="panel card-section">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Monetization posture</p>
+              <h2>Respectful economy framing</h2>
+            </div>
+            <span class="tag">Meta</span>
+          </div>
+          <div id="monetizationList" class="info-grid commerce-grid"></div>
+        </article>
+
+        <article class="panel prestige-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Season Reboot</p>
+              <h2>Relocate the skyport</h2>
+            </div>
+            <span class="tag accent">Meta progression</span>
+          </div>
+          <p class="section-copy">Prestige should read as exciting, not punishing. The UI gives it ceremony and clarity.</p>
+          <div class="prestige-box">
+            <div class="prestige-stat">
+              <span>Influence bonus</span>
+              <strong id="prestigeBonusFlavor">All production scales with guild trust</strong>
+            </div>
+            <div class="prestige-stat">
+              <span>Carryover</span>
+              <strong>Crew archive • permanent tech</strong>
+            </div>
+          </div>
+          <button id="prestigeBtn" class="prestige-button" type="button">Reboot season</button>
+        </article>
+
+        <article class="panel card-section">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">QA checklist</p>
+              <h2>Ship-readiness notes</h2>
+            </div>
+            <span class="tag">Review</span>
+          </div>
+          <ul id="qaList" class="bullet-list"></ul>
+        </article>
+      </section>
+
+      <nav class="bottom-nav panel panel-soft" aria-label="Primary navigation">
+        <button class="nav-item active" type="button">
+          <span class="nav-icon">◉</span>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" type="button">
+          <span class="nav-icon">△</span>
+          <span>Runs</span>
+        </button>
+        <button class="nav-item" type="button">
+          <span class="nav-icon">▤</span>
+          <span>Workshop</span>
+        </button>
+        <button class="nav-item" type="button">
+          <span class="nav-icon">✦</span>
+          <span>Crew</span>
+        </button>
+        <button class="nav-item" type="button">
+          <span class="nav-icon">☰</span>
+          <span>Hub</span>
+        </button>
+      </nav>
+    </main>
+  </div>
+
+  <template id="cardTemplate">
+    <article class="shop-card">
+      <div class="card-main">
+        <div class="card-topline">
+          <div>
+            <h3 class="card-title"></h3>
+            <p class="card-desc"></p>
+          </div>
+          <span class="owned-pill"></span>
+        </div>
+        <div class="stats"></div>
+      </div>
+      <button class="buy-btn" type="button">Buy</button>
+    </article>
+  </template>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
